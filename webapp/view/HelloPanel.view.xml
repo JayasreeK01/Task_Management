@@ -1,0 +1,37 @@
+<mvc:View
+   controllerName="sprint.boot.lite.controller.HelloPanel"
+   xmlns="sap.m"
+   xmlns:mvc="sap.ui.core.mvc">    
+   <Panel
+    headerText="{i18n>helloPanelTitle}"
+    class="sapUiResponsiveMargin"
+    width="auto">
+    <Toolbar>
+        <Text text="Plan, track and finish team tasks."/>
+        <ToolbarSpacer />
+            <Button
+                text="New Task"
+                press=".onCreateTask"
+                type="Emphasized"/>
+    </Toolbar>
+    <content>
+       <HBox
+          justifyContent="SpaceBetween"
+          alignItems="Center"
+          class="sapUiSmallMargin">
+          <VBox alignItems="Center">
+            <Title text="Open Tasks" level="H4"/>
+            <ObjectNumber number="{taskModel>/openCount}" state="Information"/>
+          </VBox>
+          <VBox alignItems="Center">
+            <Title text="Pending Tasks" level="H4"/>
+            <ObjectNumber number="{taskModel>/pendingCount}" state="Warning"/>
+          </VBox>
+          <VBox alignItems="Center">
+            <Title text="Completed Tasks" level="H4"/>
+            <ObjectNumber number="{taskModel>/completedCount}" state="Success"/>
+          </VBox>
+        </HBox>
+      </content>
+</Panel>
+</mvc:View>

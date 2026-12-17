@@ -1,0 +1,72 @@
+<mvc:View
+    controllerName="sprint.boot.lite.controller.TaskTable"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core">
+    <Panel class="sapUiResponsiveMargin" width="auto">
+      <content>
+      <Toolbar >
+        <SearchField id="taskSearch" width="30%" search=".onSearch"/>
+        <Label text="Status"/>
+        <Select id="tStatus" change=".onStatusChange" width="15%" >
+            <core:Item key="all" text="All"/>
+            <core:Item key="Open" text="Open"/>
+            <core:Item key="Inprogress" text="InProgress"/>
+            <core:Item key="Completed" text="Completed"/>
+        </Select>
+        <Label text="Category"/>
+        <Select id="tcategory" change=".onCategoryChange" width="15%" >
+            <core:Item key="all" text="All"/>
+            <core:Item key="Learning" text="Learning"/>
+            <core:Item key="Planning" text="Planning"/>
+            <core:Item key="Onboarding" text="OnBoarding"/>
+        </Select>
+        <Label text="Sort By Date"/>
+        <Select id="sortDate" change=".onSortDate" width="15%" >
+          <core:Item key="none" text="None"/>
+          <core:Item key="ascending" text="Oldest First"/>
+          <core:Item key="descending" text="Newest First"/>
+        </Select>
+      </Toolbar>
+      <Table
+        id="taskTable"
+        items="{taskModel>/tasks}"
+        class="sapUiSmallMarginTop"
+        noDataText="No tasks available">
+        <columns>
+        <Column><Text text="Task ID"/></Column>
+        <Column><Text text="Task Title"/></Column>
+        <Column><Text text="Category"/></Column>
+        <Column><Text text="Priority"/></Column>
+        <Column><Text text="Status"/></Column>
+        <Column><Text text="Due Date"/></Column>
+        <Column><Text text="Actions"/></Column>
+        </columns>
+        <items>
+         <ColumnListItem type="Navigation" press=".onTaskPress">
+            <cells>
+              <Text text="{taskModel>taskId}"/>
+              <Text text="{taskModel>taskTitle}"/>
+              <Text text="{taskModel>taskCategory}"/>
+              <Text text="{taskModel>taskPriority}"/>
+              <ObjectStatus text="{taskModel>taskStatus}"/>
+              <Text text="{taskModel>taskDate}"/>
+               <HBox>
+                <Button
+                  icon="sap-icon://edit"
+                  type="Transparent"
+                  tooltip="Edit"
+                  press=".onEdit"/>
+                  <Button
+                    icon="sap-icon://delete"
+                    type="Transparent"
+                    tooltip="Delete"
+                    press=".onDelete"/>
+                </HBox>
+            </cells>
+          </ColumnListItem>
+        </items>
+        </Table>
+      </content>
+    </Panel>
+</mvc:View>

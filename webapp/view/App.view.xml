@@ -1,0 +1,12 @@
+
+<mvc:View
+  controllerName="sprint.boot.lite.controller.App"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  displayBlock="true">
+  <Shell>
+    <App
+      class="myAppDemoWT"
+      id="app"/>
+  </Shell>
+</mvc:View>
