@@ -44,10 +44,10 @@
         </VBox>
       </content>
         <beginButton>
-            <Button text="Save" press=".onSaveTask"/>
+            <Button text="Save" press=".onSaveTask" type="Emphasized"/>
         </beginButton>
         <endButton>
-            <Button text="Cancel" press=".onClose"/>
+            <Button text="Cancel" press=".onClose" type="Emphasized"/>
         </endButton>
    </Dialog>
 </core:FragmentDefinition>
