@@ -50,10 +50,8 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/m/MessageToast"], function (Co
             
             try {
             // Save tasks permanently in browser Local Storage
-            window.localStorage.setItem(
-            "sprintTasks",
-            JSON.stringify(aUpdatedTasks)
-            );
+            window.localStorage.setItem("sprintTasks",JSON.stringify(aUpdatedTasks));
+				
             // Update shared JSONModel
             oModel.setProperty("/tasks", aUpdatedTasks);
             } catch (error) {
