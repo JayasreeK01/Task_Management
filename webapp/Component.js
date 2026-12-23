@@ -6,8 +6,9 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
             interfaces: ["sap.ui.core.IAsyncContentCreation"],
             manifest: "json"
         },
-       updateTaskCounts: function () {
-       const oModel = this.getModel("taskModel");
+       updateTaskCounts()
+	    {
+        const oModel = this.getModel("taskModel");
         if (!oModel) {
         return;
         }
@@ -19,7 +20,8 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
         oModel.setProperty("/pendingCount", pendingCount);
         oModel.setProperty("/completedCount", completedCount);
 	    },
-        init() {
+        init() 
+		{
             UIComponent.prototype.init.apply(this, arguments);
             let aSavedTasks = [];
             try {
