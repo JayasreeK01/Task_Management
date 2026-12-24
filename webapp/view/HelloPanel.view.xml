@@ -30,11 +30,6 @@
           <VBox alignItems="Center">
             <Title text="Completed Tasks" level="H4"/>
             <ObjectNumber number="{taskModel>/completedCount}" state="Success"/>
-          </VBox>
-           <VBox alignItems="Center">
-            <Title text="Total Tasks" level="H4"/>
-            <ObjectNumber number="{taskModel>/totalCount}" state="Information"/>
-          </VBox>
         </HBox>
       </content>
 </Panel>
