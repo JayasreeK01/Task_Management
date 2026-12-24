@@ -19,14 +19,17 @@
           justifyContent="SpaceBetween"
           alignItems="Center"
           class="sapUiSmallMargin">
+          
           <VBox alignItems="Center">
             <Title text="Open Tasks" level="H4"/>
             <ObjectNumber number="{taskModel>/openCount}" state="Information"/>
           </VBox>
+          
           <VBox alignItems="Center">
             <Title text="Pending Tasks" level="H4"/>
             <ObjectNumber number="{taskModel>/pendingCount}" state="Warning"/>
           </VBox>
+          
           <VBox alignItems="Center">
             <Title text="Completed Tasks" level="H4"/>
             <ObjectNumber number="{taskModel>/completedCount}" state="Success"/>
