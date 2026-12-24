@@ -16,11 +16,9 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
         const openCount = aTasks.filter(task => task.taskStatus === "open").length;
         const pendingCount = aTasks.filter(task => task.taskStatus === "Inprogress").length;
         const completedCount = aTasks.filter(task => task.taskStatus === "completed").length;
-		const totalCount = aTasks.length;
         oModel.setProperty("/openCount", openCount);
         oModel.setProperty("/pendingCount", pendingCount);
         oModel.setProperty("/completedCount", completedCount);
-		oModel.setProperty("/totalCount", totalCount);
 	    },
         init() 
 		{
@@ -40,10 +38,9 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
             // Create shared task model
             const taskModel = new JSONModel({
                 tasks: aSavedTasks,
-                openCount: 0,
-                pendingCount: 0,
-                completedCount: 0,
-				totalCount: 0
+                openCount: aTasks.filter(task => task.taskStatus === "open").length,
+                pendingCount: aTasks.filter(task => task.taskStatus === "Inprogress").length,
+                completedCount: aTasks.filter(task => task.taskStatus === "completed").length
             });
             
             this.setModel(taskModel, "taskModel");
