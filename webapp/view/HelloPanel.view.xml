@@ -32,6 +32,6 @@
             <ObjectNumber number="{taskModel>/completedCount}" state="Success"/>
           </VBox>
         </HBox>
-      </content>
+   </content>
 </Panel>
 </mvc:View>
