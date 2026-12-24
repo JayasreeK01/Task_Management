@@ -16,9 +16,11 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
         const openCount = aTasks.filter(task => task.taskStatus === "open").length;
         const pendingCount = aTasks.filter(task => task.taskStatus === "Inprogress").length;
         const completedCount = aTasks.filter(task => task.taskStatus === "completed").length;
+		const totalCount = openCount+pendingCount+completedCount;
         oModel.setProperty("/openCount", openCount);
         oModel.setProperty("/pendingCount", pendingCount);
         oModel.setProperty("/completedCount", completedCount);
+		oModel.setProperty("/totalCount", totalCount);
 	    },
         init() 
 		{
@@ -40,7 +42,8 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
                 tasks: aSavedTasks,
                 openCount: aSavedTasks.filter(task => task.taskStatus === "open").length,
                 pendingCount: aSavedTasks.filter(task => task.taskStatus === "Inprogress").length,
-                completedCount: aSavedTasks.filter(task => task.taskStatus === "completed").length
+                completedCount: aSavedTasks.filter(task => task.taskStatus === "completed").length,
+				totalCount: openCount+pendingCount+completedCount
             });
             
             this.setModel(taskModel, "taskModel");
