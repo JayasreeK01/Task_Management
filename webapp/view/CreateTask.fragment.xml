@@ -13,9 +13,9 @@
           <Input id="taskTitle" placeholder="Enter task title"/>
           <Label text="Category"/>
           <Select id="taskCategory">
-            <core:Item key="Onboarding" text="OnBoarding"/>
-            <core:Item key="learning" text="Learning"/>
-            <core:Item key="planning" text="Planning"/>
+            <core:Item key="Onboarding" text="Onboarding"/>
+            <core:Item key="Learning" text="Learning"/>
+            <core:Item key="Planning" text="Planning"/>
           </Select>
            <Label text="Priority"/>
            <RadioButtonGroup
@@ -30,9 +30,9 @@
             </RadioButtonGroup>
             <Label text="Status"/>
             <Select id="taskStatus">
-              <core:Item key="open" text="Open"/>
-              <core:Item key="Inprogress" text="InProgress"/>
-              <core:Item key="completed" text="Completed"/>
+              <core:Item key="Open" text="Open"/>
+              <core:Item key="Inprogress" text="Inprogress"/>
+              <core:Item key="Completed" text="Completed"/>
             </Select>
             <Label text="Due Date" required="true"/>
             <DatePicker

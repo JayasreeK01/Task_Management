@@ -63,7 +63,7 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/m/MessageToast"], function (Co
             this.getView().byId("taskTitle").setValue("");
             this.getView().byId("taskCategory").setSelectedKey("Onboarding");
             this.getView().byId("taskPriority").setSelectedIndex(1);
-            this.getView().byId("taskStatus").setSelectedKey("open");
+            this.getView().byId("taskStatus").setSelectedKey("Open");
             this.getView().byId("taskDate").setValue("");
             MessageToast.show("Task successfully created!");
 

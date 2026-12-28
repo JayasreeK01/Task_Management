@@ -1,56 +1,49 @@
 
-sap.ui.define(["sap/ui/core/UIComponent","sap/ui/core/mvc/Controller","sap/ui/model/Filter","sap/ui/model/FilterOperator","sap/ui/model/Sorter", "sap/m/Dialog",
-    "sap/m/Button","sap/m/Input","sap/m/Label","sap/m/VBox","sap/m/MessageBox","sap/m/MessageToast","sap/m/DatePicker"], function (UIComponent,Controller, Filter, FilterOperator, Sorter,  Dialog, Button,
-    Input,Label,VBox,MessageBox,MessageToast,DatePicker) {
+sap.ui.define(["sap/ui/core/UIComponent","sap/ui/core/mvc/Controller","sap/m/Select","sap/ui/core/Item","sap/ui/model/Filter","sap/ui/model/FilterOperator","sap/ui/model/Sorter", "sap/m/Dialog",
+    "sap/m/Button","sap/m/Input","sap/m/Label","sap/m/VBox","sap/m/MessageBox","sap/m/MessageToast","sap/m/DatePicker","sap/m/RadioButtonGroup",
+    "sap/m/RadioButton"], function (UIComponent,Controller,Select,Item, Filter, FilterOperator, Sorter,  Dialog, Button,
+    Input,Label,VBox,MessageBox,MessageToast,DatePicker,RadioButtonGroup,RadioButton) {
     "use strict";
     const TaskTable= Controller.extend("sprint.boot.lite.controller.TaskTable", {
         onSearch(oEvent) {
-            const sQuery = oEvent.getParameter("newValue") ?? oEvent.getParameter("query") ?? this.byId("taskSearch").getValue();
+            const sQuery = this.byId("taskSearch").getValue();
                 this.applyFiltersAndSort(sQuery);
         },
-        // Filter by Status
         onStatusChange() {
             this.applyFiltersAndSort();
         },
-        // Filter by Category
         onCategoryChange(){
             this.applyFiltersAndSort();
         },
-        // Sort by Due Date
         onSortDate() {
             this.applyFiltersAndSort();
         },
-        // Apply all filters and sorting together
         applyFiltersAndSort(sSearchQuery) {
             const oView = this.getView();
-            const sQuery = sSearchQuery !== undefined ? sSearchQuery : oView.byId("taskSearch").getValue();
+            const sQuery = oView.byId("taskSearch").getValue();
             const sStatus = oView.byId("tStatus").getSelectedKey();
             const sCategory = oView.byId("tcategory").getSelectedKey();
             const sSort = oView.byId("sortDate").getSelectedKey();
             const aFilters = [];
-            // Search filter: Task ID OR Task Title
+            //taskid and task title
             if (sQuery && sQuery.trim()) {
                 const sSearch = sQuery.trim();
                 const oSearchFilter = new Filter({
-                    filters: [new Filter("taskTitle",FilterOperator.Contains,sSearch)],
+                    filters: [new Filter("taskTitle",FilterOperator.Contains,sSearch),
+                              new Filter("taskId", FilterOperator.Contains, sSearch) ],
                     and: false
                 });
                 aFilters.push(oSearchFilter);
             }
-            // Status filter
-            if (sStatus !== "all") {
+            if (sStatus !== "All") {
                 aFilters.push(new Filter("taskStatus",FilterOperator.EQ,sStatus));
             }
-            // Category filter
-            if (sCategory !== "all") {
+            if (sCategory !== "All") {
                 aFilters.push(new Filter("taskCategory",FilterOperator.EQ,sCategory));
             }
-            // Get table binding
             const oTable = oView.byId("taskTable");
             const oBinding = oTable.getBinding("items");
-            // Apply filters
             oBinding.filter(aFilters);
-            // Apply sorting
             let oSorter = null;
             if (sSort === "ascending") {
                 oSorter = new Sorter("taskDate", false);
@@ -75,10 +68,32 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/core/mvc/Controller","sap/ui/mo
         const oModel = oContext.getModel();
         const sPath = oContext.getPath();
         const oTitle = new Input({ value: oTask.taskTitle });
-        const oCategory = new Input({ value: oTask.taskCategory });
-        const oPriority = new Input({ value: oTask.taskPriority });
-        const oStatus = new Input({ value: oTask.taskStatus });
-
+        const oCategory = new Select({
+        selectedKey: oTask.taskCategory,
+        items: [
+        new Item({ key: "Learning", text: "Learning" }),
+        new Item({ key: "Planning", text: "Planning" }),
+        new Item({ key: "Onboarding", text: "Onboarding" })
+        ]
+        });
+        const aPriorities = ["Low", "Medium", "High"];
+        const oPriority = new RadioButtonGroup({
+        columns: 3,
+        buttons: [
+            new RadioButton({ text: "Low" }),
+            new RadioButton({ text: "Medium" }),
+            new RadioButton({ text: "High" })
+        ],
+        selectedIndex: aPriorities.indexOf(oTask.taskPriority)
+        });
+        const oStatus = new Select({
+        selectedKey: oTask.taskStatus,
+        items: [
+            new Item({ key: "Open", text: "Open" }),
+            new Item({ key: "Inprogress", text: "Inprogress" }),
+            new Item({ key: "Completed", text: "Completed" })
+        ]
+        });
         const oDate = new DatePicker({
             value: oTask.taskDate,
             valueFormat: "yyyy-MM-dd",
@@ -93,94 +108,78 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/core/mvc/Controller","sap/ui/mo
             new Label({ text: "Due Date" }), oDate
         ]
         }).addStyleClass("sapUiSmallMargin");
-
-    const oDialog = new Dialog({
-        title: "Edit Task",
-        contentWidth: "30rem",
-        stretchOnPhone: true,
-        content: [oForm],
-
-        beginButton: new Button({
-            text: "Update",
-            type: "Emphasized",
-
-            press: () => {
-                oModel.setProperty(sPath + "/taskTitle", oTitle.getValue());
-                oModel.setProperty(sPath + "/taskCategory", oCategory.getValue());
-                oModel.setProperty(sPath + "/taskPriority", oPriority.getValue());
-                oModel.setProperty(sPath + "/taskStatus", oStatus.getValue());
-                oModel.setProperty(sPath + "/taskDate", oDate.getValue());
-
-                // Update task counts
-                this.getOwnerComponent().updateTaskCounts();
-
-                // Save updated tasks in localStorage
-                const aTasks = oModel.getProperty("/tasks");
-                localStorage.setItem("sprintTasks", JSON.stringify(aTasks));
-
-                MessageToast.show("Task updated successfully");
-                oDialog.close();
+        const oDialog = new Dialog({
+            title: "Edit Task",
+            contentWidth: "30rem",
+            stretchOnPhone: true,
+            content: [oForm],
+            beginButton: new Button({
+                text: "Update",
+                type: "Emphasized",
+                press: () => {
+                    const iSelectedIndex = oPriority.getSelectedIndex();
+                    const sPriority = aPriorities[iSelectedIndex];
+                    oModel.setProperty(sPath + "/taskTitle", oTitle.getValue());
+                    oModel.setProperty(sPath + "/taskCategory", oCategory.getSelectedKey());
+                    oModel.setProperty(sPath + "/taskPriority", sPriority);
+                    oModel.setProperty(sPath + "/taskStatus", oStatus.getSelectedKey());
+                    oModel.setProperty(sPath + "/taskDate", oDate.getValue());
+                    // update count
+                    this.getOwnerComponent().updateTaskCounts();
+                    // save tasks
+                    const aTasks = oModel.getProperty("/tasks");
+                    localStorage.setItem("sprintTasks", JSON.stringify(aTasks));
+                    MessageToast.show("Task updated successfully");
+                    oDialog.close();
+                }
+            }),
+            endButton: new Button({
+                text: "Cancel",
+                press: function () {
+                    oDialog.close();
+                }
+            }),
+            afterClose() {
+                oDialog.destroy();
             }
-        }),
-
-        endButton: new Button({
-            text: "Cancel",
-            press: function () {
-                oDialog.close();
+        });
+        oDialog.open();
+        },
+        onDelete(oEvent) {
+            const oContext = oEvent.getSource().getBindingContext("taskModel");
+            if (!oContext) {
+                MessageToast.show("Task not found");
+                return;
             }
-        }),
-
-        afterClose() {
-            oDialog.destroy();
-        }
-    });
-    oDialog.open();
-    },
-
-    onDelete(oEvent) {
-      const oContext = oEvent.getSource().getBindingContext("taskModel");
-      if (!oContext) {
-        MessageToast.show("Task not found");
-        return;
-    }
-
-    const oTask = oContext.getObject();
-    const oModel = oContext.getModel();
-
-    MessageBox.confirm("Are you sure you want to delete " + oTask.taskTitle + "?", {
-        title: "Confirm Delete",
-        actions: [
-            MessageBox.Action.DELETE,
-            MessageBox.Action.CANCEL
-        ],
-        emphasizedAction: MessageBox.Action.DELETE,
+            const oTask = oContext.getObject();
+            const oModel = oContext.getModel();
+            MessageBox.confirm("Are you sure you want to delete " + oTask.taskTitle + "?", {
+            title: "Confirm Delete",
+            actions: [
+                MessageBox.Action.DELETE,
+                MessageBox.Action.CANCEL
+            ],
+            emphasizedAction: MessageBox.Action.DELETE,
 
         onClose(sAction) {
             if (sAction === MessageBox.Action.DELETE) {
-
                 const aTasks = oModel.getProperty("/tasks");
                 const iIndex = aTasks.indexOf(oTask);
-
                 if (iIndex !== -1) {
                     aTasks.splice(iIndex, 1);
-
                     oModel.setProperty("/tasks", aTasks);
-
-                    // Update all task counts
                     const oComponent = this.getOwnerComponent();
                     oComponent.updateTaskCounts();
-
-                    // Update local storage
+                    //update local storage
                     localStorage.setItem("sprintTasks", JSON.stringify(aTasks));
-
                     MessageToast.show("Task deleted successfully");
                 } else {
                     MessageToast.show("Task not found");
                 }
+                }
             }
+        });
         }
-    });
-}
     });
     return TaskTable;
 });

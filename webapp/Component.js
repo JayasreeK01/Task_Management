@@ -13,12 +13,14 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
         return;
         }
         const aTasks = oModel.getProperty("/tasks") || [];
-        const openCount = aTasks.filter(task => task.taskStatus === "open").length;
+        const openCount = aTasks.filter(task => task.taskStatus === "Open").length;
         const pendingCount = aTasks.filter(task => task.taskStatus === "Inprogress").length;
-        const completedCount = aTasks.filter(task => task.taskStatus === "completed").length;
+        const completedCount = aTasks.filter(task => task.taskStatus === "Completed").length;
+        const totalCount=aTasks.length;
         oModel.setProperty("/openCount", openCount);
         oModel.setProperty("/pendingCount", pendingCount);
         oModel.setProperty("/completedCount", completedCount);
+        oModel.setProperty("/totalCount", totalCount);
 	    },
         init() 
 		{
@@ -37,6 +39,7 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
             }
             // Create shared task model
             const taskModel = new JSONModel({
+<<<<<<< HEAD
                tasks: aSavedTasks,
                openCount: aSavedTasks.filter(
                           task => task.taskStatus === "open"
@@ -48,6 +51,20 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
                             task => task.taskStatus === "completed"
                             ).length
                });
+=======
+                tasks: aSavedTasks,
+                openCount: aSavedTasks.filter(
+                    task => task.taskStatus === "Open"
+                ).length,
+                pendingCount: aSavedTasks.filter(
+                    task => task.taskStatus === "Inprogress"
+                ).length,
+                completedCount: aSavedTasks.filter(
+                    task => task.taskStatus === "Completed"
+                ).length,
+                totalCount: aSavedTasks.length
+            });
+>>>>>>> a34566b (Updated code)
             
             this.setModel(taskModel, "taskModel");
 			this.getRouter().initialize();

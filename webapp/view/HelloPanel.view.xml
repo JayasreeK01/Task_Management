@@ -4,7 +4,7 @@
    xmlns:mvc="sap.ui.core.mvc">    
    <Panel
     headerText="{i18n>helloPanelTitle}"
-    class="sapUiResponsiveMargin"
+    class="sapUiResponsiveMargin colouring"
     width="auto">
     <Toolbar>
         <Text text="Plan, track and finish team tasks."/>
@@ -30,6 +30,10 @@
           <VBox alignItems="Center">
             <Title text="Completed Tasks" level="H4"/>
             <ObjectNumber number="{taskModel>/completedCount}" state="Success"/>
+          </VBox>
+          <VBox alignItems="Center">
+            <Title text="Total Tasks" level="H4"/>
+            <ObjectNumber number="{taskModel>/totalCount}" state="Information"/>
           </VBox>
         </HBox>
    </content>
