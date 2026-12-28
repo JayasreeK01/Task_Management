@@ -153,6 +153,7 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/core/mvc/Controller","sap/m/Sel
             }
             const oTask = oContext.getObject();
             const oModel = oContext.getModel();
+            const sPath = oContext.getPath();
             MessageBox.confirm("Are you sure you want to delete " + oTask.taskTitle + "?", {
             title: "Confirm Delete",
             actions: [
@@ -160,23 +161,25 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/core/mvc/Controller","sap/m/Sel
                 MessageBox.Action.CANCEL
             ],
             emphasizedAction: MessageBox.Action.DELETE,
-
-        onClose(sAction) {
-            if (sAction === MessageBox.Action.DELETE) {
-                const aTasks = oModel.getProperty("/tasks");
-                const iIndex = aTasks.indexOf(oTask);
-                if (iIndex !== -1) {
-                    aTasks.splice(iIndex, 1);
-                    oModel.setProperty("/tasks", aTasks);
-                    const oComponent = this.getOwnerComponent();
-                    oComponent.updateTaskCounts();
-                    //update local storage
-                    localStorage.setItem("sprintTasks", JSON.stringify(aTasks));
-                    MessageToast.show("Task deleted successfully");
-                } else {
+            onClose: (sAction) =>{
+                if (sAction !== MessageBox.Action.DELETE) {
+                    return;
+                }
+                const aTasks = oModel.getProperty("/tasks") || [];
+                const iIndex = Number(sPath.split("/").pop());
+                if (!Number.isInteger(iIndex) || iIndex < 0 || iIndex >= aTasks.length) {
                     MessageToast.show("Task not found");
-                }
-                }
+                    return;
+                } 
+                 const aUpdatedTasks = aTasks.filter(
+                    (oItem, i) => i !== iIndex
+                );
+                // update task model
+                oModel.setProperty("/tasks", aUpdatedTasks);
+                // update dashboard
+                this.getOwnerComponent().updateTaskCounts();
+                localStorage.setItem("sprintTasks",JSON.stringify(aUpdatedTasks));
+                MessageToast.show("Task deleted successfully");
             }
         });
         }
