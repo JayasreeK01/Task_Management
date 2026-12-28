@@ -40,18 +40,13 @@ sap.ui.define(["sap/ui/core/UIComponent","sap/ui/model/json/JSONModel"], functio
             // Create shared task model
             const taskModel = new JSONModel({
                 tasks: aSavedTasks,
-                openCount: aSavedTasks.filter(
-                    task => task.taskStatus === "Open"
-                ).length,
-                pendingCount: aSavedTasks.filter(
-                    task => task.taskStatus === "Inprogress"
-                ).length,
-                completedCount: aSavedTasks.filter(
-                    task => task.taskStatus === "Completed"
-                ).length,
-                totalCount: aSavedTasks.length
+                openCount: 0,
+                pendingCount: 0,
+                completedCount: 0,
+                totalCount: 0
             });
             this.setModel(taskModel, "taskModel");
+			this.updateTaskCounts();
 			this.getRouter().initialize();
         }
     });
