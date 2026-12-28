@@ -36,24 +36,16 @@ sap.ui.define(["sap/ui/core/mvc/Controller", "sap/m/MessageToast"], function (Co
                 MessageToast.show("Task model not found!");
                 return;
             }
-
             const aTasks = oModel.getProperty("/tasks") || [];
-
-            // Check duplicate ID
             if (aTasks.some(task => task.taskId === id)) {
                 MessageToast.show("Task ID already exists");
                 return;
             }
-
-            // Add task
             const aUpdatedTasks = [...aTasks, oTask];
-            
             try {
-            // Save tasks permanently in browser Local Storage
             window.localStorage.setItem("sprintTasks",JSON.stringify(aUpdatedTasks));
-				
-            // Update shared JSONModel
             oModel.setProperty("/tasks", aUpdatedTasks);
+			this.getOwnerComponent().updateTaskCounts();
             } catch (error) {
             console.error("Unable to save tasks:", error);
             MessageToast.show("Unable to save task!");
